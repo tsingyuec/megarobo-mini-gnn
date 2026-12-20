@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="390" fill="#ffffff" rx="12"/>
+  <text x="440" y="30" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">Cora 数据集两层 GCN 完整数学计算流（公式与矩阵维度）</text>
+
+  <!-- Step 0: Input -->
+  <rect x="18" y="52" width="144" height="104" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" rx="8"/>
+  <text x="90" y="73" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">输入矩阵</text>
+  <text x="90" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">X ∈ R^(2708×1433)</text>
+  <text x="90" y="114" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">Â = D̃^(-½)ÃD̃^(-½)</text>
+  <text x="90" y="131" text-anchor="middle" font-size="11" fill="#2563eb">∈ R^(2708×2708)</text>
+  <text x="90" y="148" text-anchor="middle" font-size="10" fill="#64748b">代码: data.x, gcn_norm</text>
+
+  <line x1="162" y1="104" x2="186" y2="104" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 1: Layer 1 -->
+  <rect x="190" y="46" width="186" height="118" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" rx="8"/>
+  <text x="283" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">第 1 层图卷积</text>
+  <text x="283" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706">[Message]  m = Â_ij · (x_j W⁽¹⁾+b⁽¹⁾)</text>
+  <text x="283" y="103" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706">[Aggregate]  Z̄⁽¹⁾ = Â · Z⁽¹⁾</text>
+  <text x="283" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">输出 ∈ R^(2708×16)</text>
+  <text x="283" y="146" text-anchor="middle" font-size="10" fill="#78350f">W⁽¹⁾: 1433×16 ｜ 代码: conv1</text>
+
+  <line x1="376" y1="104" x2="400" y2="104" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 2: Activation -->
+  <rect x="404" y="54" width="118" height="100" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.5" rx="8"/>
+  <text x="463" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#7e22ce">[Update]</text>
+  <text x="463" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">非线性 + 正则</text>
+  <text x="463" y="110" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7e22ce">H⁽¹⁾ = Dropout</text>
+  <text x="463" y="125" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7e22ce">(ReLU(Z̄⁽¹⁾))</text>
+  <text x="463" y="144" text-anchor="middle" font-size="10" fill="#6b21a8">∈ R^(2708×16)</text>
+
+  <line x1="522" y1="104" x2="546" y2="104" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 3: Layer 2 -->
+  <rect x="550" y="48" width="176" height="112" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" rx="8"/>
+  <text x="638" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">第 2 层图卷积</text>
+  <text x="638" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#78350f">Z⁽²⁾ = H⁽¹⁾·W⁽²⁾ + b⁽²⁾</text>
+  <text x="638" y="108" text-anchor="middle" font-size="11.5" font-weight="600" fill="#78350f">O = Â · Z⁽²⁾</text>
+  <text x="638" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">输出 O ∈ R^(2708×7)</text>
+  <text x="638" y="149" text-anchor="middle" font-size="10" fill="#78350f">W⁽²⁾: 16×7 ｜ 代码: conv2</text>
+
+  <line x1="726" y1="104" x2="750" y2="104" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Output -->
+  <rect x="754" y="60" width="108" height="88" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" rx="8"/>
+  <text x="808" y="83" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">节点 Logits</text>
+  <text x="808" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">O ∈ R^(2708×7)</text>
+  <text x="808" y="124" text-anchor="middle" font-size="10.5" fill="#166534">第 i 行 = 论文 i</text>
+  <text x="808" y="139" text-anchor="middle" font-size="10.5" fill="#166534">在 7 类上的得分</text>
+
+  <!-- Branch down -->
+  <line x1="808" y1="148" x2="808" y2="188" stroke="#16a34a" stroke-width="1.8"/>
+  <line x1="808" y1="188" x2="235" y2="188" stroke="#16a34a" stroke-width="1.8"/>
+  <line x1="235" y1="188" x2="235" y2="210" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="665" y1="188" x2="665" y2="210" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <!-- Bottom Left: Loss & Backprop -->
+  <rect x="18" y="214" width="440" height="158" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" rx="10"/>
+  <text x="238" y="238" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">训练：只对 140 个训练节点（V_train）求交叉熵与梯度</text>
+
+  <rect x="34" y="252" width="408" height="46" fill="#ffffff" stroke="#f87171" rx="6"/>
+  <text x="238" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">L = - (1 / 140) Σ_{i ∈ V_train} log( exp(O_{i,y_i}) / Σ_k exp(O_{i,k}) )</text>
+  <text x="238" y="290" text-anchor="middle" font-size="10.5" fill="#7f1d1d">代码: F.cross_entropy(out[data.train_mask], data.y[data.train_mask])</text>
+
+  <text x="238" y="320" text-anchor="middle" font-size="11.5" fill="#7f1d1d">反向传播计算 ∂L/∂W⁽¹⁾, ∂L/∂b⁽¹⁾, ∂L/∂W⁽²⁾, ∂L/∂b⁽²⁾</text>
+  <text x="238" y="340" text-anchor="middle" font-size="11.5" fill="#7f1d1d">Adam (lr=0.01, weight_decay=5e-4) 更新全部 23,063 个参数</text>
+  <text x="238" y="359" text-anchor="middle" font-size="10.5" fill="#991b1b">代码: loss.backward(); optimizer.step()</text>
+
+  <!-- Bottom Right: Inference -->
+  <rect x="476" y="214" width="386" height="158" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+  <text x="669" y="238" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">预测与评估（关闭 Dropout）</text>
+
+  <rect x="494" y="252" width="350" height="46" fill="#ffffff" stroke="#94a3b8" rx="6"/>
+  <text x="669" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">ŷ_i = argmax_{c ∈ {0..6}} O_{i, c}</text>
+  <text x="669" y="290" text-anchor="middle" font-size="10.5" fill="#64748b">代码: pred = out.argmax(dim=-1)</text>
+
+  <text x="669" y="320" text-anchor="middle" font-size="11.5" fill="#334155">Accuracy(S) = (1 / |S|) Σ_{i ∈ S} 𝟙(ŷ_i == y_i)</text>
+  <text x="669" y="340" text-anchor="middle" font-size="11.5" fill="#475569">分别在 V_val (500) 选最优轮次，在 V_test (1000) 报准确率</text>
+  <text x="669" y="359" text-anchor="middle" font-size="10.5" fill="#15803d">本仓库 200 轮训练后 V_test 准确率 ≈ 80%</text>
+</svg>

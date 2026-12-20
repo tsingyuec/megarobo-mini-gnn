@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="820" height="300" fill="#ffffff" rx="12"/>
+  <rect x="16" y="16" width="380" height="268" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" rx="10"/>
+  <rect x="424" y="16" width="380" height="268" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" rx="10"/>
+
+  <!-- Left: Image Grid (CNN) -->
+  <text x="206" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">图像（CNN）：规则网格</text>
+  <text x="206" y="68" text-anchor="middle" font-size="12" fill="#475569">每个像素邻居数量固定（如 3×3），顺序固定</text>
+
+  <!-- 3x3 Grid -->
+  <g transform="translate(131, 90)">
+    <rect x="0" y="0" width="48" height="48" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="50" y="0" width="48" height="48" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="100" y="0" width="48" height="48" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="0" y="50" width="48" height="48" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="50" y="50" width="48" height="48" fill="#2563eb" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="100" y="50" width="48" height="48" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="0" y="100" width="48" height="48" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="50" y="100" width="48" height="48" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="100" y="100" width="48" height="48" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="74" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">中心</text>
+    <text x="24" y="29" text-anchor="middle" font-size="11" fill="#1e40af">左上</text>
+    <text x="74" y="29" text-anchor="middle" font-size="11" fill="#1e40af">上</text>
+    <text x="124" y="29" text-anchor="middle" font-size="11" fill="#1e40af">右上</text>
+    <text x="24" y="79" text-anchor="middle" font-size="11" fill="#1e40af">左</text>
+    <text x="124" y="79" text-anchor="middle" font-size="11" fill="#1e40af">右</text>
+    <text x="24" y="129" text-anchor="middle" font-size="11" fill="#1e40af">左下</text>
+    <text x="74" y="129" text-anchor="middle" font-size="11" fill="#1e40af">下</text>
+    <text x="124" y="129" text-anchor="middle" font-size="11" fill="#1e40af">右下</text>
+  </g>
+  <text x="206" y="266" text-anchor="middle" font-size="12" fill="#334155">可以用固定大小的 3×3 卷积核滑动计算</text>
+
+  <!-- Right: Graph (GNN) -->
+  <text x="614" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">图（GNN）：不规则连接</text>
+  <text x="614" y="68" text-anchor="middle" font-size="12" fill="#475569">每个节点邻居数量不同，也没有「上下左右」</text>
+
+  <!-- Edges -->
+  <g stroke="#94a3b8" stroke-width="2">
+    <line x1="590" y1="160" x2="500" y2="115"/>
+    <line x1="590" y1="160" x2="515" y2="210"/>
+    <line x1="590" y1="160" x2="675" y2="110"/>
+    <line x1="590" y1="160" x2="695" y2="195"/>
+    <line x1="675" y1="110" x2="745" y2="150"/>
+    <line x1="500" y1="115" x2="515" y2="210"/>
+  </g>
+
+  <!-- Nodes -->
+  <circle cx="590" cy="160" r="24" fill="#ea580c" stroke="#c2410c" stroke-width="2"/>
+  <text x="590" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">节点 A</text>
+
+  <circle cx="500" cy="115" r="18" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="500" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#9a3412">B</text>
+
+  <circle cx="515" cy="210" r="18" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="515" y="215" text-anchor="middle" font-size="12" font-weight="600" fill="#9a3412">C</text>
+
+  <circle cx="675" cy="110" r="18" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="675" y="115" text-anchor="middle" font-size="12" font-weight="600" fill="#9a3412">D</text>
+
+  <circle cx="695" cy="195" r="18" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="695" y="200" text-anchor="middle" font-size="12" font-weight="600" fill="#9a3412">E</text>
+
+  <circle cx="745" cy="150" r="16" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <text x="745" y="155" text-anchor="middle" font-size="12" fill="#334155">F</text>
+
+  <text x="614" y="266" text-anchor="middle" font-size="12" fill="#334155">A 有 4 个邻居，F 只有 1 个邻居 → 需要按邻居聚合</text>
+</svg>

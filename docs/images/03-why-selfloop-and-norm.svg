@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="860" height="320" fill="#ffffff" rx="12"/>
+  <text x="430" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">为什么 GCN 公式要「加自环」和「归一化」？（3 步演进）</text>
+
+  <!-- Col 1 -->
+  <rect x="18" y="52" width="262" height="250" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5" rx="10"/>
+  <text x="149" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">① 最原始：只把邻居相加</text>
+  <text x="149" y="99" text-anchor="middle" font-size="12.5" font-weight="600" fill="#7f1d1d">新特征 = Σ 邻居特征</text>
+
+  <!-- Mini diagram 1 -->
+  <line x1="85" y1="145" x2="149" y2="180" stroke="#ef4444" stroke-width="2"/>
+  <line x1="213" y1="145" x2="149" y2="180" stroke="#ef4444" stroke-width="2"/>
+  <circle cx="85" cy="145" r="16" fill="#ffffff" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="85" y="150" text-anchor="middle" font-size="11" fill="#991b1b">10</text>
+  <circle cx="213" cy="145" r="16" fill="#ffffff" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="213" y="150" text-anchor="middle" font-size="11" fill="#991b1b">10</text>
+  <circle cx="149" cy="180" r="19" fill="#ef4444"/>
+  <text x="149" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">A=2</text>
+
+  <text x="149" y="226" text-anchor="middle" font-size="12" fill="#7f1d1d">问题 1：A 自己的「2」丢了！</text>
+  <text x="149" y="248" text-anchor="middle" font-size="12" fill="#7f1d1d">问题 2：邻居多的节点，</text>
+  <text x="149" y="266" text-anchor="middle" font-size="12" fill="#7f1d1d">加起来数值会暴涨（尺度失衡）</text>
+  <text x="149" y="290" text-anchor="middle" font-size="11.5" fill="#991b1b">对应矩阵：A · H</text>
+
+  <!-- Col 2 -->
+  <rect x="299" y="52" width="262" height="250" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5" rx="10"/>
+  <text x="430" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">② 改进：加上「自环」</text>
+  <text x="430" y="99" text-anchor="middle" font-size="12.5" font-weight="600" fill="#78350f">新特征 = 自己 + Σ 邻居</text>
+
+  <!-- Mini diagram 2 with self loop -->
+  <line x1="366" y1="145" x2="430" y2="180" stroke="#f59e0b" stroke-width="2"/>
+  <line x1="494" y1="145" x2="430" y2="180" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M 444 192 C 475 215, 385 215, 416 192" fill="none" stroke="#d97706" stroke-width="2"/>
+  <circle cx="366" cy="145" r="16" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="366" y="150" text-anchor="middle" font-size="11" fill="#92400e">10</text>
+  <circle cx="494" cy="145" r="16" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="494" y="150" text-anchor="middle" font-size="11" fill="#92400e">10</text>
+  <circle cx="430" cy="180" r="19" fill="#f59e0b"/>
+  <text x="430" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">A=2</text>
+
+  <text x="430" y="232" text-anchor="middle" font-size="12" fill="#78350f">✓ 保留了 A 自己的特征</text>
+  <text x="430" y="254" text-anchor="middle" font-size="12" fill="#78350f">✗ 但 2+10+10 = 22，</text>
+  <text x="430" y="272" text-anchor="middle" font-size="12" fill="#78350f">邻居越多数值依然越大</text>
+  <text x="430" y="292" text-anchor="middle" font-size="11.5" fill="#92400e">对应矩阵：(A + I) · H</text>
+
+  <!-- Col 3 -->
+  <rect x="580" y="52" width="262" height="250" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5" rx="10"/>
+  <text x="711" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">③ 最终：按度数「归一化」</text>
+  <text x="711" y="99" text-anchor="middle" font-size="12.5" font-weight="600" fill="#14532d">每条边乘 1 / √(d_源 · d_目标)</text>
+
+  <!-- Mini diagram 3 -->
+  <line x1="647" y1="145" x2="711" y2="180" stroke="#16a34a" stroke-width="2"/>
+  <line x1="775" y1="145" x2="711" y2="180" stroke="#16a34a" stroke-width="2"/>
+  <path d="M 725 192 C 756 215, 666 215, 697 192" fill="none" stroke="#15803d" stroke-width="2"/>
+  <circle cx="647" cy="145" r="16" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="647" y="150" text-anchor="middle" font-size="11" fill="#166534">10</text>
+  <circle cx="775" cy="145" r="16" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="775" y="150" text-anchor="middle" font-size="11" fill="#166534">10</text>
+  <circle cx="711" cy="180" r="19" fill="#16a34a"/>
+  <text x="711" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">A=2</text>
+
+  <text x="711" y="232" text-anchor="middle" font-size="12" fill="#14532d">✓ 保留了自己，且数值稳定</text>
+  <text x="711" y="252" text-anchor="middle" font-size="12" fill="#14532d">✓ 邻居多的「大V节点」权重会被</text>
+  <text x="711" y="270" text-anchor="middle" font-size="12" fill="#14532d">调小，不会一家独大</text>
+  <text x="711" y="292" text-anchor="middle" font-size="11.5" fill="#166534">对应矩阵：D̃^(-1/2) Ã D̃^(-1/2) · H</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 290" width="820" height="290" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="820" height="290" fill="#ffffff" rx="12"/>
+  <text x="410" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">叠加层数 = 扩大「感受野」（节点能看到多远）</text>
+
+  <!-- Left: 1 layer -->
+  <rect x="20" y="52" width="375" height="220" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" rx="10"/>
+  <text x="207" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">1 层 GCN：看到 1 跳邻居</text>
+
+  <!-- 1-hop ring -->
+  <circle cx="207" cy="168" r="62" fill="#dbeafe" fill-opacity="0.45" stroke="#3b82f6" stroke-dasharray="5,4"/>
+
+  <g stroke="#94a3b8" stroke-width="2">
+    <line x1="207" y1="168" x2="155" y2="145"/>
+    <line x1="207" y1="168" x2="260" y2="145"/>
+    <line x1="207" y1="168" x2="207" y2="220"/>
+    <line x1="155" y1="145" x2="92" y2="128"/>
+    <line x1="260" y1="145" x2="322" y2="128"/>
+  </g>
+
+  <circle cx="207" cy="168" r="18" fill="#ea580c"/>
+  <text x="207" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">A</text>
+
+  <circle cx="155" cy="145" r="14" fill="#3b82f6"/>
+  <text x="155" y="149" text-anchor="middle" font-size="11" fill="#ffffff">1跳</text>
+  <circle cx="260" cy="145" r="14" fill="#3b82f6"/>
+  <text x="260" y="149" text-anchor="middle" font-size="11" fill="#ffffff">1跳</text>
+  <circle cx="207" cy="220" r="14" fill="#3b82f6"/>
+  <text x="207" y="224" text-anchor="middle" font-size="11" fill="#ffffff">1跳</text>
+
+  <circle cx="92" cy="128" r="13" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="92" y="132" text-anchor="middle" font-size="10" fill="#64748b">2跳</text>
+  <circle cx="322" cy="128" r="13" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="322" y="132" text-anchor="middle" font-size="10" fill="#64748b">2跳</text>
+
+  <text x="207" y="258" text-anchor="middle" font-size="11.5" fill="#475569">A 只能收到直接相连的蓝色节点信息</text>
+
+  <!-- Right: 2 layers -->
+  <rect x="425" y="52" width="375" height="220" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" rx="10"/>
+  <text x="612" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">2 层 GCN：看到 2 跳（邻居的邻居）</text>
+
+  <!-- 2-hop ring -->
+  <ellipse cx="612" cy="168" rx="140" ry="74" fill="#dcfce7" fill-opacity="0.45" stroke="#16a34a" stroke-dasharray="5,4"/>
+  <circle cx="612" cy="168" r="62" fill="#dbeafe" fill-opacity="0.45" stroke="#3b82f6" stroke-dasharray="4,4"/>
+
+  <g stroke="#64748b" stroke-width="2">
+    <line x1="612" y1="168" x2="560" y2="145"/>
+    <line x1="612" y1="168" x2="665" y2="145"/>
+    <line x1="612" y1="168" x2="612" y2="220"/>
+    <line x1="560" y1="145" x2="497" y2="128"/>
+    <line x1="665" y1="145" x2="727" y2="128"/>
+  </g>
+
+  <circle cx="612" cy="168" r="18" fill="#ea580c"/>
+  <text x="612" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">A</text>
+
+  <circle cx="560" cy="145" r="14" fill="#3b82f6"/>
+  <text x="560" y="149" text-anchor="middle" font-size="11" fill="#ffffff">1跳</text>
+  <circle cx="665" cy="145" r="14" fill="#3b82f6"/>
+  <text x="665" y="149" text-anchor="middle" font-size="11" fill="#ffffff">1跳</text>
+  <circle cx="612" cy="220" r="14" fill="#3b82f6"/>
+  <text x="612" y="224" text-anchor="middle" font-size="11" fill="#ffffff">1跳</text>
+
+  <circle cx="497" cy="128" r="14" fill="#16a34a"/>
+  <text x="497" y="132" text-anchor="middle" font-size="10.5" fill="#ffffff">2跳</text>
+  <circle cx="727" cy="128" r="14" fill="#16a34a"/>
+  <text x="727" y="132" text-anchor="middle" font-size="10.5" fill="#ffffff">2跳</text>
+
+  <text x="612" y="258" text-anchor="middle" font-size="11.5" fill="#475569">第 1 层 1跳收了 2跳 → 第 2 层 A 收到 1跳（间接拿到 2跳）</text>
+</svg>
